@@ -1,3 +1,7 @@
+// The worker is started from the Run key at logon, so it must not create a console window.
+// Diagnostics still go to stderr when the hub launches it with a redirected log.
+#![cfg_attr(not(test), windows_subsystem = "windows")]
+
 mod clipboard;
 mod engine;
 mod gdiplus;
